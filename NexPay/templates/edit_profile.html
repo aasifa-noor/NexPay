@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexPay - Edit Profile</title>
+    <style>
+        /* NexPay Purple Theme */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #2978CF;
+            margin: 0;
+            padding: 0;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Top Bar Header */
+        .header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: rgb(0, 0, 0);
+            font-size: 24px;
+            margin-right: 15px;
+        }
+
+        /* Form Container */
+        .container {
+            width: 90%;
+            max-width: 400px;
+            margin-top: 30px;
+        }
+
+        .edit-card {
+            background: white;
+            color: #333;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        h3 {
+            margin-top: 0;
+            color: #001F3F;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .label {
+            display: block;
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        /* Styling for Locked Fields */
+        .readonly-field {
+            background: #f1f1f1;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        /* Button Layout */
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .save-btn {
+            flex: 2;
+            padding: 14px;
+            background: #001F3F;
+            /* Green for Save */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .cancel-btn {
+            flex: 1;
+            padding: 14px;
+            background: #e0e0e0;
+            /* Grey for Cancel */
+            color: #333;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <a href="/profile" class="back-link"><img src="{{ url_for('static', filename='Back.svg') }}" width="15"
+                height="15">
+            <span style="font-size: 20px; font-weight: bold;">Edit Profile</span></a>
+    </div>
+
+    <div class="container">
+        <div class="edit-card">
+            <h3>Update Details</h3>
+
+            <form action="/update_profile" method="POST">
+
+                <input type="hidden" name="user_id" value="{{ user.id }}">
+
+                <div class="input-group">
+                    <label class="label">User Name</label>
+                    <input type="text" name="username" class="form-control" value="{{ user.username }}" required>
+                </div>
+
+                <div class="input-group">
+                    <label class="label">Phone Number</label>
+                    <input type="text" name="phone" class="form-control" value="{{ user.phone }}" required>
+                </div>
+                <div class="input-group">
+                    <label class="label">Email ID</label>
+                    <input type="email" name="email" class="form-control" value="{{ user.email or '' }}"
+                        placeholder="Enter Gmail" required>
+                </div>
+
+                <div class="input-group">
+                    <label class="label">Account Holder Name (Locked)</label>
+                    <input type="text" class="form-control readonly-field" value="{{ user.account_holder_name }}"
+                        readonly>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="save-btn">Save</button>
+                    <a href="/profile" class="cancel-btn">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>

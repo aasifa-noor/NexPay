@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NexPay - Instant Loan</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background-color: #2978CF; 
+            margin: 0; display: flex; flex-direction: column; align-items: center; 
+        }
+        .header { width: 100%; padding: 20px; background: rgba(0,0,0,0.1); display: flex; align-items: center; color: white; }
+        .back-link { text-decoration: none; color: white; font-size: 24px; margin-right: 15px; }
+        .container { padding: 20px; width: 90%; max-width: 400px; margin-top: 30px; }
+        .card { 
+            background: white; padding: 25px; border-radius: 20px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2); text-align: center; color: #333;
+        }
+        select, input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; }
+        .info-box { background: #f0f9ff; padding: 15px; border-radius: 12px; margin: 15px 0; font-size: 14px; text-align: left; border-left: 5px solid #0284c7; }
+        .btn-apply { background: #0284c7; color: white; padding: 14px; border: none; border-radius: 10px; width: 100%; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="/dashboard" class="back-link">←</a>
+        <h2 style="margin: 0; font-size: 20px;">NexPay Loans</h2>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <span style="font-size: 40px;">💰</span>
+            <h3>Apply for Loan</h3>
+            <form action="/apply_loan" method="POST">
+                <select name="loan_type" required>
+                    <option value="" disabled selected>Select Loan Type</option>
+                    <option value="Personal">Personal Loan (12% Interest)</option>
+                    <option value="Education">Education Loan (8% Interest)</option>
+                    <option value="Business">Business Loan (15% Interest)</option>
+                </select>
+                
+                <input type="number" name="amount" placeholder="Loan Amount (Max ₹50,000)" max="50000" required>
+                
+                <div class="info-box">
+                    <strong>Note:</strong> Loan approval is instant based on your NexPay transaction history. Money will be added to your balance immediately.
+                </div>
+
+                <input type="password" name="upi_pin" placeholder="Enter 6-Digit UPI PIN to Confirm" maxlength="6" required>
+                
+                <button type="submit" class="btn-apply">Get Loan Now</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NexPay - Sign In</title>
+    <style>
+        body { background: #2978CF; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif; margin: 0; }
+        .login-card { background: white; padding: 40px; border-radius: 20px; width: 320px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .logo { font-size: 28px; font-weight: bold; color: #2978CF; margin-bottom: 5px; }
+        h3 { color: #333; margin-bottom: 25px; font-weight: 500; }
+        input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; font-size: 15px; background: #fdfdfd; }
+        .login-btn { width: 100%; padding: 12px; background: #2978CF; color: white; border: none; border-radius: 10px; cursor: pointer; font-size: 16px; font-weight: bold; margin-top: 15px; }
+        .footer-text { margin-top: 20px; font-size: 13px; color: #666; }
+        .footer-text a { color: #2978CF; text-decoration: none; font-weight: bold; }
+        .nav-controls { position: absolute; top: 20px; left: 20px; display: flex;  gap: 12px; }
+.control-btn { background: white; color: #000000; ; padding: 8px 15px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="nav-controls">
+        <a href="{{ url_for('index') }}" class="control-btn"> <img src="{{ url_for('static', filename='Back.svg') }}" width="10" height="10" > Back</a>
+        <a href="javascript:location.reload()" class="control-btn"> <img src="{{ url_for('static', filename='Reload.svg') }}" width="14" height="14" > Reload</a>
+    </div>
+    <div class="login-card">
+        <div class="logo">NexPay</div>
+        <h3>Sign In</h3>
+        <form action="/login" method="post">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit" class="login-btn">Login to Account</button>
+        </form>
+        <div class="footer-text">
+            New here? <a href="{{ url_for('register_step1') }}">Create an account</a>
+        </div>
+    </div>
+</body>
+</html>

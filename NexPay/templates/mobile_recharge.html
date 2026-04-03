@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NexPay - Mobile Recharge</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background-color: #2978CF; 
+            margin: 0; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+        }
+        .header { 
+            width: 100%; padding: 20px; background: rgba(0,0,0,0.1); 
+            display: flex; align-items: center; color: white;
+        }
+        .back-link { text-decoration: none; color: white; font-size: 24px; margin-right: 15px; }
+        .container { padding: 20px; width: 90%; max-width: 400px; margin-top: 30px; }
+        .card { 
+            background: white; padding: 25px; border-radius: 20px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2); text-align: center; color: #333;
+        }
+        select, input { 
+            width: 100%; padding: 12px; margin: 10px 0; 
+            border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; 
+        }
+        .plan-box {
+            background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 10px;
+            padding: 10px; margin: 10px 0; text-align: left; cursor: pointer;
+        }
+        .plan-box:hover { background: #e2e8f0; }
+        .btn-pay { 
+            background: #0284c7; color: white; padding: 14px; border: none; 
+            border-radius: 10px; width: 100%; font-weight: bold; cursor: pointer; margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="/dashboard" class="back-link">←</a>
+        <h2 style="margin: 0; font-size: 20px;">Mobile Recharge</h2>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h3>Prepaid Recharge</h3>
+            <form action="/process_recharge" method="POST">
+                <input type="text" name="mobile_no" placeholder="Enter 10-Digit Mobile Number" pattern="\d{10}" required>
+                
+                <select name="operator" required>
+                    <option value="" disabled selected>Select Operator</option>
+                    <option value="Jio">Reliance Jio</option>
+                    <option value="Airtel">Airtel</option>
+                    <option value="Vi">Vi (Vodafone Idea)</option>
+                    <option value="BSNL">BSNL</option>
+                </select>
+
+                <div style="text-align: left; margin-top: 15px; font-weight: bold;">Select Plan:</div>
+                <div class="plan-box" onclick="document.getElementById('amt').value='299'">
+                    <strong>₹299</strong> - 2GB/Day | 28 Days
+                </div>
+                <div class="plan-box" onclick="document.getElementById('amt').value='719'">
+                    <strong>₹719</strong> - 1.5GB/Day | 84 Days
+                </div>
+
+                <input type="number" name="amount" id="amt" placeholder="Amount (₹)" required>
+                <input type="password" name="upi_pin" placeholder="Enter 6-Digit UPI PIN" maxlength="6" required>
+                
+                <button type="submit" class="btn-pay">Pay & Recharge</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>NexPay - Step 2</title>
+    <style>
+        body {
+            background: #2978CF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: sans-serif;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 360px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .section {
+            text-align: left;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #001F3F;
+            margin-top: 0;
+        }
+
+        input[type="text"] {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #001F3F;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        label {
+            cursor: pointer;
+            display: block;
+            margin: 5px 0;
+        }
+
+        /* Navigation buttons styling */
+        .nav-controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            gap: 12px;
+            z-index: 1000;
+            /* This keeps buttons on top of other elements */
+        }
+
+        .control-btn {
+            background: white;
+            color: #000000;
+            border: 2px solid #ffffff;
+            padding: 8px 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav-controls">
+        <a href="{{ url_for('register_step1') }}" class="control-btn"><img
+                src="{{ url_for('static', filename='Back.svg') }}" width="10" height="10"> Back</a>
+        <a href="javascript:location.reload()" class="control-btn"><img
+                src="{{ url_for('static', filename='Reload.svg') }}" width="14" height="14"> Reload</a>
+    </div>
+    <div class="card">
+        <h3>Step 2: Verification</h3>
+        <form action="/register_step2" method="post">
+            <div class="section">
+                <p><strong>Select your Bank:</strong></p>
+                <label><input type="radio" name="bank_name" value="SBI" onclick="hideOther()" required> SBI Bank</label>
+                <label><input type="radio" name="bank_name" value="HDFC" onclick="hideOther()"> HDFC Bank</label>
+                <label><input type="radio" name="bank_name" value="ICICI" onclick="hideOther()"> ICICI Bank</label>
+                <label><input type="radio" name="bank_name" value="Bank of Baroda" onclick="hideOther()"> Bank of
+                    Baroda</label>
+
+                <label><input type="radio" name="bank_name" value="Other" id="other_radio" onclick="showOther()"> Other
+                    Bank</label>
+
+                <input type="text" id="custom_bank" name="custom_bank_name" placeholder="Enter your Bank Name"
+                    style="display:none; margin-top:10px;">
+            </div>
+
+            <div class="section">
+                <p><strong>Bank Account Details:</strong></p>
+                <input type="text" name="account_no" placeholder="Enter Full Account Number" required>
+                <input type="text" name="atm_card_no" placeholder="Enter 16-Digit ATM Card Number" required
+                    maxlength="16">
+            </div>
+
+            <button type="submit">Verify & Next</button>
+        </form>
+    </div>
+    <script>
+        function showOther() {
+            document.getElementById('custom_bank').style.display = 'block';
+            document.getElementById('custom_bank').required = true;
+        }
+
+        function hideOther() {
+            document.getElementById('custom_bank').style.display = 'none';
+            document.getElementById('custom_bank').required = false;
+        }
+    </script>
+</body>
+
+</html>

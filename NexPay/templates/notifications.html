@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NexPay - Notifications</title>
+    <style>
+        body { font-family: sans-serif; background: #2978CF; color: white; padding: 20px; }
+        .noti-card { background: white; color: #333; padding: 15px; border-radius: 10px; margin-bottom: 10px; }
+        .time { font-size: 10px; color: #999; }
+        .back-btn { color: white; text-decoration: none; border: 1px solid white; padding: 5px 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <a href="/dashboard" class="back-btn">← Back</a>
+    <h2>Your Notifications</h2>
+
+    {% for n in notifications %}
+    <div class="noti-card">
+        <p>{{ n.message }}</p>
+        <span class="time">{{ n.created_at }}</span>
+    </div>
+    {% else %}
+    <p>No new notifications.</p>
+    {% endfor %}
+</body>
+</html>

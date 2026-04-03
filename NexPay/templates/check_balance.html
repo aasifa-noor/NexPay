@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>NexPay - Check Balance</title>
+    <style>
+        body {
+            background: #2978CF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: sans-serif;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 320px;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 24px;
+            letter-spacing: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Navigation buttons styling */
+        .nav-controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            gap: 12px;
+            z-index: 1000;
+            /* This keeps buttons on top of other elements */
+        }
+
+        .control-btn {
+            background: white;
+            color: #2978CF;
+            border: 2px solid #2978CF;
+            padding: 8px 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav-controls">
+        <a href="{{ url_for('dashboard') }}" class="control-btn">⬅ Back</a>
+        <a href="javascript:location.reload()" class="control-btn">🔄 Reload</a>
+    </div>
+    <div class="card">
+        <h3 style="color: #666; margin-bottom: 5px;">Bank Account</h3>
+        <h2 style="color: #2978CF; margin-top: 0;">{{ bank }}</h2>
+
+        <p style="font-size: 14px; color: #888;">Enter 6-digit UPI PIN</p>
+
+        <form action="/verify_balance" method="post">
+            <input type="password" name="upi_pin" maxlength="6" placeholder="******" required>
+            <button type="submit">Check Balance</button>
+        </form>
+
+        <br>
+        <a href="/dashboard" style="color: #2978CF; text-decoration: none; font-size: 13px;">Cancel</a>
+    </div>
+</body>
+
+</html>

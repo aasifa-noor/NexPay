@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NexPay - Confirm Details</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .pay-card { background: white; width: 360px; padding: 30px; border-radius: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; }
+        .detail-box { background: #f8f9fa; padding: 20px; border-radius: 15px; text-align: left; margin-bottom: 25px; border: 1px solid #eee; }
+        .label { font-size: 10px; color: #999; text-transform: uppercase; margin-bottom: 2px; }
+        .value { font-weight: bold; color: #333; margin-bottom: 12px; display: block; }
+        input[type="number"] { font-size: 32px; font-weight: bold; width: 100%; border: none; border-bottom: 2px solid #ddd; text-align: center; margin-bottom: 25px; outline: none; color: #764ba2; }
+        input[type="password"] { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; text-align: center; letter-spacing: 5px; margin-bottom: 20px; }
+        .pay-btn { background: #001F3F; color: white; width: 100%; padding: 15px; border-radius: 12px; border: none; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="pay-card">
+        <div class="payment-card">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span onclick="history.back()" style="cursor:pointer; color:#000000; font-weight:bold;"><img src="{{ url_for('static', filename='Back.svg') }}" width="10" height="10" > Back</span>
+        
+        <form action="/trigger_alert" method="POST">
+             <button type="submit" style="border:none; background:none; cursor:pointer;">
+                <div style="width: 25px; height: 25px; background: red; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">!</div>
+             </button>
+        </form>
+    </div>
+    
+    </div>
+
+        <h3 style="color:#001F3F; margin-top:0;">Confirm Payment</h3>
+        
+        <div class="detail-box">
+            <span class="label">Bank Name</span>
+            <span class="value">{{ bank }}</span>
+            <span class="label">Account Holder</span>
+            <span class="value">{{ name }}</span>
+            <span class="label">Account Number</span>
+            <span class="value">{{ acc }}</span>
+        </div>
+
+        <form action="/process_payment" method="post">
+            <input type="hidden" name="target_phone" value="{{ acc }}">
+            <input type="number" name="amount" step="0.01" placeholder="₹ 0.00" required autofocus>
+            
+            <p style="font-size:12px; color:#666;">Debiting from: <strong>{{ sender_bank }}</strong></p>
+            <input type="password" name="upi_pin" maxlength="6" placeholder="UPI PIN" required>
+            
+            <button type="submit" class="pay-btn">PAY SECURELY</button>
+        </form>
+    </div>
+</body>
+</html>

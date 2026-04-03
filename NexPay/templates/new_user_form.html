@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New User Registration - NexPay</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #001F3F 0%, #2978CF 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .registration-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 500px;
+        }
+        h2 {
+            color: #001F3F;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box; /* Keeps padding inside the box */
+            font-size: 14px;
+        }
+        input:focus, select:focus {
+            border-color: #2978CF;
+            outline: none;
+            box-shadow: 0 0 5px rgba(118, 75, 162, 0.3);
+        }
+        .save-btn {
+            width: 100%;
+            padding: 15px;
+            background: #2978CF;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        .save-btn:hover {
+            background: #2978CF;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="registration-container">
+    <h2>New User Registration</h2>
+    
+    <form action="/save_new_user" method="POST">
+        
+        <div class="form-group">
+            <label>Account Holder Name</label>
+            <input type="text" name="account_holder_name" placeholder="Full Name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="number" name="phone" placeholder="10 Digits" required>
+        </div>
+
+        <div class="form-group">
+            <label>Bank Name</label>
+            <select name="bank_name" required>
+                <option value="">-- Select Bank --</option>
+                <option value="SBI">State Bank of India (SBI)</option>
+                <option value="HDFC">HDFC Bank</option>
+                <option value="ICICI">ICICI Bank</option>
+                <option value="Axis">Axis Bank</option>
+                <option value="Bank of Baroda">Bank of Baroda</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Account Number</label>
+            <input type="number" name="account_no" placeholder="Enter Account Number" required>
+        </div>
+
+        <div class="form-group">
+            <label>Adhaar Number</label>
+            <input type="number" name="aadhaar_no" placeholder="12 Digits" required>
+        </div>
+
+        <div class="form-group">
+            <label>ATM Card Number</label>
+            <input type="number" name="atm_card_no" placeholder="16 Digits" required>
+        </div>
+
+        <div class="form-group">
+            <label>UPI ID</label>
+            <input type="text" name="upi_id" placeholder="example@upi" required>
+        </div>
+
+        <div class="form-group">
+            <label>Initial Balance</label>
+            <input type="number" step="0.01" name="balance" placeholder="0.00" required>
+        </div>
+
+        <div class="form-group">
+            <label>Set UPI PIN</label>
+            <input type="password" name="upi_pin" placeholder="Set 4 or 6 Digits" required>
+        </div>
+
+        <div class="form-group">
+            <label>User Type</label>
+            <select name="user_type" required>
+                <option value="Personal">Personal</option>
+                <option value="Business">Business</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="login_pass" placeholder=" Password" required>
+        </div>
+
+        <button type="submit" class="save-btn">Save Data</button>
+        
+        <a href="/" class="back-link">← Back to Home</a>
+    </form>
+</div>
+
+</body>
+</html>

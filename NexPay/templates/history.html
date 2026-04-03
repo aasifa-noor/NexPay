@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexPay - Transaction History</title>
+    <style>
+        /* Signature Purple Theme */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #2978CF;
+            margin: 0;
+            padding: 0;
+            color: white;
+        }
+
+        /* Left-Aligned Header */
+        .header-left {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .page-name {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 15px;
+        }
+
+        /* Transaction Card */
+        .card {
+            background: white;
+            color: #333;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .info b {
+            display: block;
+            font-size: 16px;
+            color: #2978CF;
+        }
+
+        .info span {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .amt-section {
+            text-align: right;
+        }
+
+        .amt {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Status Colors */
+        .debit {
+            color: #ff4d4d;
+        }
+
+        /* Red for Sent */
+        .credit {
+            color: #28a745;
+        }
+
+        /* Green for Received */
+
+        .status-badge {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .failed-text {
+            color: #999;
+            text-decoration: line-through;
+            /* Striking through failed amounts */
+        }
+
+        .empty-state {
+            text-align: center;
+            margin-top: 100px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header-left">
+        <a href="/dashboard" class="back-link">←</a>
+        <span class="page-name">Transaction History</span>
+    </div>
+
+    <div class="container">
+        {% if transactions %}
+        {% for tx in transactions %}
+        <div class="card">
+            <div class="info">
+                <b>{{ tx.display_name }}</b>
+                <span>{{ tx.bank_name }}</span><br>
+                <span>{{ tx.date_time }}</span>
+            </div>
+
+            <div class="amt-section">
+                <div class="amt {{ 'debit' if tx.my_role == 'Debit' else 'credit' }}">
+                    ₹{{ tx.amount }}
+                </div>
+
+                <div style="font-size: 10px; margin-top: 2px; font-weight: bold; color: #666;">
+                    {{ 'Debited from' if tx.my_role == 'Debit' else 'Credited to' }} {{ tx.bank_name }}
+                </div>
+
+                <span class="status-badge" style="background: #e6ffed; color: #001F3F;">SUCCESS</span>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="empty-state">
+            <p>No transactions yet.</p>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>

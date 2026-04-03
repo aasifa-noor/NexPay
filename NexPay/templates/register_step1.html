@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexPay - Step 1</title>
+    <style>
+        body {
+            background: #2978CF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 350px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Updated color to match your logo/button theme */
+        h2 { color: #001F3F; margin-bottom: 5px; }
+        p { color: #666; font-size: 14px; margin-bottom: 20px; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 15px;
+            outline: none;
+        }
+        input:focus { border-color: #2978CF; }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #001F3F; /* Your dark blue color */
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+        button:hover { background: #003366; }
+
+        .nav-controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            gap: 12px;
+            z-index: 1000;
+        }
+
+        .control-btn {
+            background: white;
+            color: #000000;
+            padding: 8px 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-controls">
+        <a href="{{ url_for('login') }}" class="control-btn">
+            <img src="{{ url_for('static', filename='Back.svg') }}" width="10" height="10"> Back
+        </a>
+        <a href="javascript:location.reload()" class="control-btn">
+            <img src="{{ url_for('static', filename='Reload.svg') }}" width="14" height="14"> Reload
+        </a>
+    </div>
+
+    <div class="card">
+        <h2>NexPay Step 1</h2>
+        <p>Personal Details & Identity</p>
+
+        <form action="/register_step1" method="post">
+            <input type="text" name="full_name" placeholder="Full Name (Bank Records)" required>
+            <input type="tel" name="phone" placeholder="Phone Number" required maxlength="10">
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="text" name="aadhaar_no" placeholder="12-Digit Aadhaar Number" required maxlength="12">
+            
+            <button type="submit">Verify & Next</button>
+        </form>
+    </div>
+</body>
+</html>

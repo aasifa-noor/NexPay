@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NexPay - Welcome</title>
+    <style>
+        body { background: #2978CF; font-family: sans-serif; text-align: center; padding-top: 100px; }
+        .card { background: white; padding: 40px; border-radius: 20px; display: inline-block; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        /* Style for your logo */
+        .logo-img { width: 150px; margin-bottom: 20px; }
+        .btn { display: block; width: 200px; padding: 15px; margin: 10px auto; border-radius: 10px; text-decoration: none; font-weight: bold; }
+        .btn-reg { background: #1b5fa8; color: white; }
+        .btn-login { border: 2px solid #2978CF; color: #2978CF; }
+        .btn-user { border: 2px solid #2978CF; color: #2978CF; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img src="{{ url_for('static', filename='logo.png') }}" class="logo-img" alt="NexPay Logo">
+        <h2 style="color: #1b426c;">Welcome to NexPay</h2>
+        <a href="/register_step1" class="btn btn-reg">Register</a>
+        <a href="/login" class="btn btn-login">Login</a>
+    </div>
+</body>
+</html>

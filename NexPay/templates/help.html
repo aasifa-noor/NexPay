@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexPay - Help & Support</title>
+    <style>
+        /* 1. Background and Main Layout */
+        body { 
+            font-family: 'Segoe UI', sans-serif;
+            background: #2978CF;
+            margin: 0;
+            padding: 0;
+            color: white;
+        }
+
+        .header {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+        }
+
+        .back-link { text-decoration: none; color: white; font-size: 24px; margin-right: 15px; font-weight: bold; }
+
+        .help-container {
+            padding: 20px;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        /* 2. White Cards for FAQ and Contact */
+        .help-card {
+            background: white;
+            color: #333;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h3 { color: #0284c7; margin-top: 0; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; }
+        
+        /* 3. FAQ List Styling [cite: 2026-03-17] */
+        .faq-item {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 5px solid #0284c7;
+        }
+        
+        .faq-item strong { color: #1e293b; display: block; margin-bottom: 5px; font-size: 15px; }
+        .faq-item p { margin: 0; font-size: 14px; color: #475569; line-height: 1.5; }
+
+        /* 4. Contact Form Styling */
+        .contact-form { display: flex; flex-direction: column; gap: 12px; margin-top: 15px; }
+        
+        .contact-input {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .contact-input:focus { border-color: #0284c7; }
+
+        .contact-btn {
+            background: #0284c7;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 16px;
+        }
+
+        .contact-btn:hover { background: #0369a1; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <a href="/dashboard" class="back-link">←</a>
+        <span style="font-size: 22px; font-weight: bold;">Help & Support</span>
+    </div>
+
+    <div class="help-container">
+        <div class="help-card">
+            <h3>❓ Frequently Asked Questions</h3>
+            
+            <div class="faq-item">
+                <strong>1. How do I register?</strong>
+                <p>Use "Register Now" with a unique 12-digit Aadhaar number.</p>
+            </div>
+
+            <div class="faq-item">
+                <strong>2. Registration failed?</strong>
+                <p>If you see "Integrity Error," your Aadhaar is already in our system.</p>
+            </div>
+
+            <div class="faq-item">
+                <strong>3. Where is my balance?</strong>
+                <p>Check the "Check Balance" icon on your dashboard to see your money.</p>
+            </div>
+
+            <div class="faq-item">
+                <strong>4. What is a UPI PIN?</strong>
+                <p>It is a 6-digit secret code used to delete alerts or send money.</p>
+            </div>
+
+            <div class="faq-item">
+                <strong>5. How to delete alerts?</strong>
+                <p>Open the message, enter your login Password, and click the delete icon.</p>
+            </div>
+
+            <div class="faq-item">
+                <strong>6. Transaction issue?</strong>
+                <p>If a payment fails, use the contact form below to ask for help [cite: 2026-03-18].</p>
+            </div>
+
+            <div class="faq-item">
+                <strong>7. Is NexPay secure?</strong>
+                <p>Yes, we use 2026 standard encryption to protect your payments.</p>
+            </div>
+        </div>
+
+        <div class="help-card">
+            <h3>✉️ Contact Support</h3>
+            <p style="font-size: 14px; color: #64748b; margin-bottom: 15px;">Send us a message and we will help you within 24 hours.</p>
+            <form action="/submit_contact" method="POST" class="contact-form">
+                <input type="text" name="name" placeholder="Your Name" required class="contact-input">
+                <input type="email" name="email" placeholder="Email Address" required class="contact-input">
+                <textarea name="message" placeholder="Describe your problem..." rows="4" required class="contact-input"></textarea>
+                <button type="submit" class="contact-btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

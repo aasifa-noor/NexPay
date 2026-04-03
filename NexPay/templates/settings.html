@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexPay - Settings</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background-color: #2978CF; /* Your specific color */
+            margin: 0; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            color: white;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .back-link { text-decoration: none; color: white; font-size: 24px; margin-right: 15px; }
+
+        .settings-container {
+            width: 90%;
+            max-width: 500px;
+            padding: 20px 0;
+        }
+
+        /* 10 Professional Section DIVs */
+        .setting-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 16px 20px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .setting-item:active { transform: scale(0.98); }
+
+        .item-info { display: flex; align-items: center; gap: 15px; }
+        .item-info span { font-weight: 500; font-size: 15px; }
+        
+        .item-action { color: #0284c7; font-weight: bold; font-size: 13px; }
+        .status-text { color: #2ecc71; font-size: 13px; }
+        .danger-text { color: #ff4d4d; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <a href="/dashboard" class="back-link">←</a>
+        <h2 style="margin: 0; font-size: 20px;">Settings</h2>
+    </div>
+
+    <div class="settings-container">
+        <a href="/edit_profile" class="setting-item">
+            <div class="item-info">👤 <span>Personal Profile</span></div>
+            <div class="item-action">Edit</div>
+        </a>
+
+        <a href="/forgot_password" class="setting-item">
+            <div class="item-info">🔐 Login Password</span></div>
+            <div class="item-action">Change</div>
+        </a>
+
+        <a href="/change_pin" class="setting-item">
+            <div class="item-info">🔢 Transaction UPI PIN</div>
+            <div class="item-action">Update</div>
+        </a>
+
+        <div class="setting-item">
+            <div class="item-info">🆔 Aadhaar Verification</div>
+            <div class="status-text">Verified</div>
+        </div>
+
+        <a href="/bank_details" class="setting-item">
+            <div class="item-info">🏦 Linked Bank Account</div>
+            <div class="item-action">Manage</div>
+        </a>
+
+        <div class="setting-item">
+            <div class="item-info">🔔 Push Notifications</div>
+            <input type="checkbox" checked>
+        </div>
+
+        <a href="/privacy" class="setting-item">
+            <div class="item-info">🛡️ Privacy & Security</div>
+            <div class="item-action">View</div>
+        </a>
+
+        <a href="/language" class="setting-item">
+            <div class="item-info">🌐 App Language</div>
+            <div class="item-action">English</div>
+        </a>
+
+        <a href="/help" class="setting-item">
+            <div class="item-info">❓ Help & Support</div>
+            <div class="item-action">Visit</div>
+        </a>
+
+        <a href="/logout" class="setting-item">
+            <div class="item-info"><span class="danger-text">🚪 Logout Account</span></div>
+            <div class="danger-text" style="font-weight: bold;">Exit</div>
+        </a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexPay - Final Step</title>
+    <style>
+        body { 
+            background: #2978CF; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            font-family: 'Segoe UI', sans-serif; 
+            margin: 0; 
+            padding: 20px 0;
+        }
+
+        .card { 
+            background: white; 
+            padding: 30px 25px; 
+            border-radius: 25px; 
+            width: 90%; 
+            max-width: 380px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2); 
+            text-align: center;
+        }
+
+        h3 { color: #001F3F; margin-bottom: 25px; font-size: 22px; }
+
+        /* Navigation Buttons */
+        .nav-controls { position: absolute; top: 20px; left: 20px; display: flex; gap: 10px; }
+        .control-btn { 
+            background: white; 
+            padding: 8px 15px; 
+            border-radius: 10px; 
+            text-decoration: none; 
+            color: black; 
+            font-size: 13px; 
+            font-weight: bold; 
+            display: flex; 
+            align-items: center; 
+            gap: 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Form Styling */
+        .input-group { text-align: left; margin-bottom: 15px; }
+        
+        label { 
+            display: block; 
+            font-size: 12px; 
+            font-weight: bold; 
+            color: #555; 
+            margin-bottom: 5px; 
+            margin-left: 5px;
+            text-transform: uppercase;
+        }
+
+        input { 
+            width: 100%; 
+            padding: 12px 15px; 
+            border: 1px solid #ddd; 
+            border-radius: 12px; 
+            box-sizing: border-box; 
+            font-size: 15px; 
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: #2978CF; box-shadow: 0 0 8px rgba(41, 120, 207, 0.2); }
+
+        button { 
+            width: 100%; 
+            padding: 15px; 
+            background: #001F3F; 
+            color: white; 
+            border: none; 
+            border-radius: 12px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover { background: #003366; transform: translateY(-1px); }
+
+        .info-box {
+            background: #f0f7ff;
+            border: 1px dashed #2978CF;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #2978CF;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-controls">
+        <a href="{{ url_for('register_step2') }}" class="control-btn">
+            <img src="{{ url_for('static', filename='Back.svg') }}" width="10"> Back
+        </a>
+        <a href="javascript:location.reload()" class="control-btn">
+            <img src="{{ url_for('static', filename='Reload.svg') }}" width="12"> Reload
+        </a>
+    </div>
+
+    <div class="card">
+        <h3>Final Step: Setup Account</h3>
+        
+        <div class="info-box">
+            Almost done! Set your secure login and payment details below.
+        </div>
+
+        <form action="/register_step3" method="POST">
+            <div class="input-group">
+                <label>Create Username</label>
+                <input type="text" name="username" placeholder="e.g. asifa_01" required>
+            </div>
+
+            <div class="input-group">
+                <label>Account Password</label>
+                <input type="password" name="user_pass" placeholder="••••••••" required>
+            </div>
+
+            <div class="input-group">
+                <label>Create UPI ID</label>
+                <input type="text" name="upi_id" placeholder="e.g. name@sbi" required>
+            </div>
+
+            <div class="input-group">
+                <label>Set 6-Digit UPI PIN</label>
+                <input type="password" name="upi_pin" placeholder="Enter 6-digit PIN" maxlength="6" required>
+            </div>
+
+            <div class="input-group">
+                <label>Initial Deposit (Balance)</label>
+                <input type="number" name="balance" placeholder="Enter amount (e.g. 5000)" required>
+            </div>
+
+            <button type="submit">Complete Registration</button>
+        </form>
+    </div>
+
+</body>
+</html>

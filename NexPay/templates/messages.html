@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexPay - Messages</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: #2978CF; 
+            margin: 0; 
+            padding: 0;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.1); 
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .page-name { font-size: 22px; font-weight: bold; }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        /* Single Combined Card */
+        .message-card {
+            background: white;
+            color: #333;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border-left: 5px solid #ff4d4d;
+        }
+
+        .msg-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .msg-title {
+            font-weight: bold;
+            color: #ff4d4d;
+            font-size: 13px;
+        }
+
+        /* Delete Section inside the card */
+        .delete-form {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .pin-input {
+            width: 80px;
+            font-size: 11px;
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            outline: none;
+        }
+
+        .trash-btn {
+            background: none;
+            border: none;
+            color: #ff4d4d;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 0;
+        }
+
+        .msg-body { margin: 5px 0; line-height: 1.4; font-size: 14px; }
+        .msg-time { font-size: 10px; color: #999; display: block; margin-top: 8px; }
+
+        .empty-state {
+            text-align: center;
+            margin-top: 100px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-left">
+        <a href="/dashboard" class="back-link">←</a>
+        <span class="page-name">Messages</span>
+    </div>
+
+    <div class="content">
+        {% if messages %}
+            {% for msg in messages %}
+                <div class="message-card">
+                    <div class="msg-header">
+                        <span class="msg-title">⚠️ SYSTEM ALERT</span>
+                        
+                        <form action="/delete_message/{{ msg.id }}" method="POST" class="delete-form">
+                            <input type="password" name="confirm_password" placeholder="PIN/Pass" required class="pin-input">
+                            <button type="submit" class="trash-btn" title="Delete Message">🗑️</button>
+                        </form>
+                    </div>
+                    
+                    <p class="msg-body">{{ msg.content }}</p>
+                    <span class="msg-time">{{ msg.created_at }}</span>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">No new messages</div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

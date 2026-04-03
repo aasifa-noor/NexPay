@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NexPay - Scan QR</title>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #2978CF; color: white; text-align: center; margin: 0; padding: 20px; }
+        #reader { width: 320px; margin: 20px auto; background: white; border-radius: 15px; overflow: hidden; }
+        
+        .file-section { 
+            background: rgba(255, 255, 255, 0.1); 
+            padding: 20px; margin: 20px auto; max-width: 320px; 
+            border-radius: 15px; border: 2px dashed #fff;
+        }
+
+        #loading-spinner {
+            display: none; margin: 20px auto;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #fff;
+            border-radius: 50%; width: 40px; height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .back-btn { display: inline-block; margin-top: 20px; color: white; text-decoration: none; border: 1px solid white; padding: 10px 25px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+
+    <h2>Scan NexPay QR Code</h2>
+    <div id="reader"></div>
+    <div id="loading-spinner"></div>
+
+    <div class="file-section">
+        <p>Drag QR here or Select File:</p>
+        <input type="file" id="qr-input-file" accept="image/*">
+    </div>
+
+    <p id="result">Searching for QR code...</p>
+    <a href="/dashboard" class="back-btn">Back to Home</a>
+
+    <script>
+        const resultText = document.getElementById('result');
+        const spinner = document.getElementById('loading-spinner');
+
+        function processScannedData(decodedText) {
+            spinner.style.display = "block";
+            resultText.innerText = "Processing: " + decodedText;
+
+            let formData = new FormData();
+            formData.append('phone', decodedText); 
+
+            fetch('/pay_details', { method: 'POST', body: formData })
+            .then(response => response.text())
+            .then(data => { document.body.innerHTML = data; })
+            .catch(err => {
+                spinner.style.display = "none";
+                alert("Server Error.");
+            });
+        }
+
+        // Camera Logic
+        let html5QrcodeScanner = new Html5QrcodeScanner("reader", { fps: 10, qrbox: 250 });
+        html5QrcodeScanner.render((text) => {
+            html5QrcodeScanner.clear(); 
+            processScannedData(text);
+        });
+
+        // File Logic (Fix for getting stuck)
+        const fileInput = document.getElementById('qr-input-file');
+        fileInput.addEventListener('change', e => {
+            if (e.target.files.length == 0) return;
+
+            spinner.style.display = "block";
+            resultText.innerText = "Reading file...";
+            const imageFile = e.target.files[0];
+            const html5QrCode = new Html5QrCode("reader");
+
+            // Stop camera first to let the file scanner work
+            html5QrcodeScanner.clear().then(() => {
+                html5QrCode.scanFile(imageFile, true)
+                    .then(decodedText => { processScannedData(decodedText); })
+                    .catch(err => {
+                        spinner.style.display = "none";
+                        resultText.innerText = "Scanning Stopped.";
+                        alert("Could not read QR. Please use a clearer image.");
+                    });
+            });
+        });
+    </script>
+</body>
+</html>

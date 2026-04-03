@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NexPay - Secure Payment</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .payment-card { background: white; width: 350px; padding: 30px; border-radius: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; }
+        .avatar { background: #2978CF; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; margin: 0 auto 15px; }
+        .receiver-name { font-size: 20px; color: #333; margin: 5px 0; font-weight: 600; }
+        .receiver-phone { color: #666; font-size: 14px; margin-bottom: 25px; }
+        
+        .amount-input-box { margin-bottom: 30px; }
+        .currency-symbol { font-size: 32px; color: #333; font-weight: bold; }
+        input[type="number"] { width: 180px; border: none; border-bottom: 2px solid #ddd; font-size: 32px; font-weight: bold; text-align: center; color: #333; outline: none; transition: 0.3s; }
+        input[type="number"]:focus { border-bottom-color: #2978CF; }
+
+        .bank-info { background: #f8f9fa; padding: 12px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px; border: 1px solid #eee; }
+        .bank-name { font-weight: bold; color: #2978CF; }
+        
+        .pin-section { margin-bottom: 25px; }
+        input[type="password"] { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; text-align: center; font-size: 20px; letter-spacing: 5px; outline: none; }
+        
+        .pay-btn { background: #001F3F; color: white; border: none; width: 100%; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3); }
+        .pay-btn:hover { background: #218838; transform: translateY(-2px); }
+        .footer-text { margin-top: 20px; font-size: 13px; color: #666; }
+        .footer-text a { color: #001F3F; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="payment-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 15px;">
+    
+    <span onclick="history.back()" style="cursor:pointer; color:#000000; font-weight:bold; font-size:18px;"> 
+        <img src="{{ url_for('static', filename='Back.svg') }}" width="10" height="10" > Back
+    </span>
+
+    <form action="/trigger_alert" method="POST" style="margin: 0;">
+        <button type="submit" style="border:none; background:none; cursor:pointer; padding:0;">
+            <div style="width: 25px; height: 25px; background: red; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px;">
+                !
+            </div>
+        </button>
+    </form>
+</div>
+        <div class="avatar">{{ name[0] | upper }}</div>
+        <div class="receiver-name">Paying {{ name }}</div>
+        <div class="receiver-phone">+91 {{ phone }}</div>
+
+        <form action="/process_payment" method="post">
+            <input type="hidden" name="target_phone" value="{{ phone }}">
+            
+            <div class="amount-input-box">
+                <span class="currency-symbol">₹</span>
+                <input type="number" name="amount" placeholder="0.00" step="0.01" required autofocus>
+            </div>
+
+            <div class="bank-info">
+                <span style="font-size: 13px; color: #666;">Debiting from:</span>
+                <span class="bank-name">🏦 {{ bank }}</span>
+            </div>
+
+            <div class="pin-section">
+                <p style="font-size: 13px; color: #666; margin-bottom: 8px;">Enter 6-digit UPI PIN</p>
+                <input type="password" name="upi_pin" maxlength="6" placeholder="••••••" required>
+            </div>
+
+            <button type="submit" class="pay-btn">PAY SECURELY</button>
+            
+        </form>
+        <div class="footer-text"> <a href= "/to_mobile">Cancel Payment</a>
+        </div>
+        
+
+</body>
+</html>

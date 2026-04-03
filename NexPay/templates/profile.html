@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexPay - My Profile</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #2978CF;
+            /* Your purple theme */
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Top Header */
+        .header {
+            width: 100%;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: rgb(0, 0, 0);
+            font-size: 20px;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        /* Profile Card - This fixes the "Whole Screen" issue */
+        .profile-card {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            /* Limits the width */
+            margin-top: 30px; 
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            color: #333;
+            text-align: center;
+        }
+
+        /* User Circle */
+        .avatar {
+            width: 80px;
+            height: 80px;
+            background: #2978CF;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 0 auto 15px;
+        }
+
+        .user-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .upi-id {
+            font-size: 13px;
+            color: #2978CF;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Info Rows - This fixes the label alignment */
+        .info-box {
+            text-align: left;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .label {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .value {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .edit-btn {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .qr-btn {
+            background: #2978CF;
+            color: white;
+        }
+
+        .logout-btn {
+            background: #022067;
+            color: white;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <a href="/dashboard" class="back-btn"> <img src="{{ url_for('static', filename='Back.svg') }}" width="15" height="15" style="color: rgb(0, 0, 0);">My Profile</a>
+    </div>
+
+    <div class="profile-card">
+        <div class="avatar">{{ user.account_holder_name[0] }}</div>
+
+        <p class="user-name">{{ user.account_holder_name }}</p>
+        <p class="upi-id">{{ user.username }}@nexpay</p>
+
+        <a href="/my_qr" class="btn qr-btn">🔳 Show My QR Code</a>
+
+        <div class="info-box">
+            <div class="info-row">
+                <span class="label">Mobile</span>
+                <span class="value">{{ user.phone }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Bank</span>
+                <span class="value">{{ user.bank_name }}</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Status</span>
+                <span class="value" style="color: #2978CF;">Active ✓</span>
+            </div>
+            
+            <div class="info-row" style="border-top: 1px solid #f0f0f0; margin-top: 10px; padding-top: 10px;">
+                <span class="label">Last Login</span>
+                <span class="value" style="color: #000000;">
+                    {{ last_active }}
+                </span>
+            </div>
+        </div>
+
+        <a href="/edit_profile_page" class="btn edit-btn">✎ Edit Profile</a>
+
+        <button type="button" onclick="showLogoutBox()" class="btn logout-btn">Logout Account</button>
+    </div>
+
+    <div id="logoutModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000;">
+        <div style="background:white; color:#333; width:85%; max-width:320px; margin:150px auto; padding:25px; border-radius:15px; text-align:center; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+            <h3 style="color:#2978CF; margin-top:0;">Logout?</h3>
+
+            <p style="font-size:14px; color:#666;">
+                Last active on <br>
+                <b style="color:#333;">{{ last_active }}</b>
+            </p>
+            
+            <div style="display:flex; justify-content:space-around; margin-top:25px;">
+                <button onclick="closeLogoutBox()" style="background:#f0f0f0; border:none; padding:12px 25px; border-radius:8px; cursor:pointer; font-weight:bold; color:#555;">Close</button>
+
+                <a href="/logout" style="background:#001F3F; color:white; text-decoration:none; padding:12px 25px; border-radius:8px; font-weight:bold;">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showLogoutBox() {
+            document.getElementById("logoutModal").style.display = "block";
+        }
+
+        function closeLogoutBox() {
+            document.getElementById("logoutModal").style.display = "none";
+        }
+    </script>
+
+</body>
+
+</html>

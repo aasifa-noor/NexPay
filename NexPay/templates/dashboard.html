@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexPay - Dashboard</title>
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background-color: #55c6f3;
+            padding-bottom: 100px;
+            /* Space for larger footer */
+            color: white;
+        }
+
+        /* Sidebar */
+        .top-bar {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            /* Increased from 500 */
+        }
+
+        /* Update your .sidebar class */
+        .sidebar {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 2100;
+            /* Must be higher than top-bar (2000) and overlay (900) */
+            top: 0;
+            left: 0;
+            background-color: #2978CF;
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+        }
+
+        .sidebar a {
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 18px;
+            color: white;
+            display: block;
+        }
+
+        .closebtn {
+            position: absolute;
+            top: 0;
+            right: 25px;
+            font-size: 36px;
+        }
+
+        /* Top Bar */
+        .menu-icon {
+            font-size: 30px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .profile-circle {
+            background: white;
+            color: #2978CF;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Greeting */
+        .greeting {
+            padding: 20px 20px 10px;
+            display: flex;
+            /* Adds flexbox */
+            align-items: baseline;
+            /* Keeps text aligned at the bottom */
+            gap: 8px;
+            /* Adds space between Welcome and Name */
+        }
+
+        .greeting h3 {
+            margin: 0;
+            display: inline;
+            /* Ensures they don't block the whole line */
+        }
+
+        /* Carousel: Bigger Banner Size */
+        /* Carousel: Increased height and better fit */
+        .carousel-outer {
+            width: 97%;
+            padding: 5px 20px;
+        }
+
+        .carousel-frame {
+            width: 100%;
+            max-width: 100%;
+            height: 480px;
+            /*  Laptop perfect size */
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 4px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .carousel-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+            display: block;
+        }
+
+        /* Feature Grid: 3 per row & Bigger Boxes */
+        .section-title {
+            padding: 25px 20px 10px;
+            color: #000000;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 0 20px;
+        }
+
+        .box {
+            background: white;
+            padding: 35px 10px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            color: #333;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .box span {
+            display: block;
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+
+        /* Full Footer Navigation */
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-top: 1px solid #ddd;
+            z-index: 1000;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item {
+            text-align: center;
+            color: #666;
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: normal;
+        }
+
+        .nav-item span {
+            display: block;
+            font-size: 22px;
+            margin-bottom: 2px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            /* This pushes the dot to the right */
+            padding: 10px 15px;
+            text-decoration: none;
+            color: white;
+            width: 100%;
+            /* Ensures it takes the full sidebar width */
+        }
+
+        .nav-item-content {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item-content i,
+        .nav-item-content span.icon {
+            width: 25px;
+            /* Fixed width so all text starts at the same spot */
+            text-align: center;
+            margin-right: 10px;
+        }
+
+        .red-dot {
+            height: 10px;
+            width: 10px;
+            background-color: red;
+            border-radius: 50%;
+            border: 1px solid white;
+            margin-left: auto;
+            /* Extra insurance to push it right */
+        }
+
+        .alert-circle-btn {
+            width: 28px;
+            height: 28px;
+            background-color: red;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: none;
+            /* Add this to ensure it looks clean */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="mySidebar" class="sidebar">
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
+
+        <div style="text-align: center; padding: 20px;">
+            <div
+                style="width: 70px; height: 70px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #764ba2; font-size: 28px; font-weight: bold; margin: 0 auto;">
+                {{ user.account_holder_name[0] }}
+            </div>
+
+            <h3 style="color: white; margin-top: 15px; margin-bottom: 5px;">{{ user.account_holder_name }}</h3>
+            <p style="color: #ddd; font-size: 14px; margin: 0;">UPI ID: {{ user.upi_id }}</p>
+
+            <a href="/profile"
+                style="color: #ffeb3b; font-weight: bold; font-size: 14px; margin-top: 10px; display: block;">View Profile</a>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.2); margin: 10px 20px;">
+
+        <div class="nav-item">
+            <a href="/notifications" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <span><img src="{{ url_for('static', filename='notification.svg') }}" width="23" height="23">   Notifications</span>
+
+                {% if unread_count > 0 %}
+                <span
+                    style="height: 10px; width: 10px; background: red; border-radius: 50%; border: 1px solid white;"></span>
+                {% endif %}
+            </a>
+        </div>
+
+       <li class="nav-item">
+    <a href="{{ url_for('help_page') }}" class="nav-link">
+        <div class="nav-item-content">
+            <span class="icon">
+                <img src="{{ url_for('static', filename='Help.svg') }}" width="23" height="23" alt="Help Icon">
+            </span>
+            <span class="text">Help</span>
+        </div>
+    </a>
+</li>
+        <li class="nav-item">
+    <a href="{{ url_for('settings_page') }}" class="nav-link">
+        <div class="nav-item-content">
+            <span class="icon">
+                <img src="{{ url_for('static', filename='setting.svg') }}" width="23" height="23" alt="Settings">
+            </span>
+            <span class="text">Settings</span>
+        </div>
+    </a>
+</li>
+        <a href="javascript:void(0)" onclick="showLogoutBox()"><img src="{{ url_for('static', filename='logout-1.svg') }}" width="23" height="23"> Logout</a>
+    </div>
+    <div id="sidebarOverlay" onclick="closeNav()" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); z-index:2050;"></div>
+
+    <div class="top-bar">
+        <div style="display: flex; align-items: center;">
+            <span class="menu-icon" onclick="openNav()">&#9776;</span>
+            <span class="logo-text">NexPay</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <form action="/trigger_alert" method="POST">
+                <button type="submit" style="border:none; background:none; cursor:pointer;">
+                    <span class="alert-circle-btn">!</span>
+                </button>
+            </form>
+            <div class="profile-circle" onclick="window.location.href='/profile'" style="cursor:pointer;">
+                {{ user.account_holder_name[0] }}
+            </div>
+        </div>
+    </div>
+    <div class="greeting">
+        <h3>Welcome, {{ user.account_holder_name }}</h3>
+    </div>
+
+    <div class="carousel-outer">
+        <div class="carousel-frame">
+            <img id="banner" src="/static/banner1.png" alt="Offers">
+        </div>
+    </div>
+
+    <div class="section-title">Transfer Money</div>
+    <div class="grid-container">
+        <div class="box" onclick="window.location.href='/to_mobile'"><span>📱</span>To Mobile</div>
+        <div class="box" onclick="window.location.href='/to_bank'"><span>🏦</span>To Bank</div>
+        <div class="box" onclick="window.location.href='/check_balance_init'"><span>💰</span> Check Balance</div>
+    </div>
+
+    <div class="section-title">Recharge & Bills</div>
+    <div class="grid-container">
+        <div class="box" onclick="window.location.href='/electricity'" style="cursor: pointer;">
+        <span>💡</span>
+        <p>Electricity</p>
+    </div>
+        <div class="box" onclick="window.location.href='/dth'" style="cursor: pointer;">
+    <span>📡</span>
+    <p>DTH</p>
+</div>
+<div class="box" onclick="window.location.href='/mobile_recharge'" style="cursor: pointer;">
+    <span>
+        <img src="{{ url_for('static', filename='recharge.svg') }}" width="37" height="37">
+    </span>
+    <p>Mobile Recharge</p>
+</div>
+    </div>
+
+    <div class="section-title">Other Services</div>
+    <div class="grid-container">
+        <div class="box" onclick="window.location.href='/loan'" style="cursor: pointer;">
+    <span>📄</span>
+    <p>Loan</p>
+</div>
+        <div class="box" onclick="showQRBox()"><span><img src="{{ url_for('static', filename='qr-code.svg') }}" width="37" height="37"></span>My QR</div>
+        <div class="box" onclick="window.location.href='/product_qr'" style="cursor: pointer;">
+    <span>🏪</span>
+    <p>Product QR</p>
+</div>
+    </div>
+
+    <div class="footer-nav">
+        <div class="nav-item" onclick="window.location.href='/dashboard'"><span><img src="{{ url_for('static', filename='Home.svg') }}" width="20" height="20"></span>Home</div>
+        <div class="nav-item" onclick="window.location.href='/search'"><span> <img src="{{ url_for('static', filename='search.svg') }}" width="20" height="20"> </span>Search</div>
+        <div class="nav-item" onclick="window.location.href='/scanner'"><span><img src="{{ url_for('static', filename='scanner.svg') }}" width="20" height="20"></span>Scanner</div>
+        <div class="nav-item" onclick="window.location.href='/messages'"><span><img src="{{ url_for('static', filename='Messege.svg') }}" width="20" height="20"></span>Message</div>
+        <div class="nav-item" onclick="window.location.href='/history'"><span><img src="{{ url_for('static', filename='history.svg') }}" width="20" height="20"></span>History</div>
+    </div>
+
+    <div id="logoutModal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:10000;">
+        <div
+            style="background:white; color:#333; width:85%; max-width:320px; margin:150px auto; padding:25px; border-radius:15px; text-align:center;">
+            <h3 style="color:#2978CF;">Logout?</h3>
+            <div style="display:flex; justify-content:space-around; margin-top:25px;">
+                <button onclick="closeLogoutBox()"
+                    style="background:#f0f0f0; border:none; padding:12px 25px; border-radius:8px; cursor:pointer;">Close</button>
+                <a href="/logout"
+                    style="background:#001F3F; color:white; text-decoration:none; padding:12px 25px; border-radius:8px; font-weight:bold;">Logout</a>
+            </div>
+        </div>
+    </div>
+    <div id="qrModal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:10000;">
+        <div
+            style="background:white; color:#333; width:85%; max-width:320px; margin:100px auto; padding:25px; border-radius:15px; text-align:center; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+            <h3 style="color:#2978CF; margin-bottom: 15px;">My NexPay QR</h3>
+
+            <img src="{{ url_for('static', filename=qr_file) }}" id="qrImage"
+                style="width: 200px; height: 200px; border: 2px solid #eee; border-radius: 10px;">
+
+            <p style="margin-top: 10px; font-weight: bold; color: #555;">{{ user.upi_id }}</p>
+
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+                <a href="{{ url_for('static', filename=qr_file) }}" download="NexPay_QR.png"
+                    style="background: #001F3F; color: white; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: bold; display: block;">
+                    📥 Download QR
+                </a>
+
+                <button onclick="shareQR()"
+                    style="background: #007bff; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                    🔗 Share QR Details
+                </button>
+
+                <button onclick="closeQRBox()"
+                    style="background: #6c757d; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold;">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script>
+        // 1. COMBINED Sidebar Functions (Only one set needed)
+        function openNav() {
+            document.getElementById("mySidebar").style.width = "270px";
+            document.getElementById("sidebarOverlay").style.display = "block";
+        }
+
+        function closeNav() {
+            document.getElementById("mySidebar").style.width = "0";
+            document.getElementById("sidebarOverlay").style.display = "none";
+        }
+
+        // 2. Banner Carousel Logic
+        const banners = [
+            "/static/banner1.png", "/static/banner2.png", "/static/banner3.png",
+            "/static/banner4.png", "/static/banner5.png"
+        ];
+        let currentIndex = 0;
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % banners.length;
+            let bannerImg = document.getElementById('banner');
+            if (bannerImg) {
+                bannerImg.src = banners[currentIndex];
+            }
+        }, 5000);
+
+        // 3. Modal Controls (Logout and QR)
+        function showLogoutBox() {
+            document.getElementById("logoutModal").style.display = "block";
+            closeNav(); // Close sidebar when logout shows
+        }
+        function closeLogoutBox() {
+            document.getElementById("logoutModal").style.display = "none";
+        }
+
+        function showQRBox() {
+            document.getElementById("qrModal").style.display = "block";
+        }
+        function closeQRBox() {
+            document.getElementById("qrModal").style.display = "none";
+        }
+
+        // 4. Share Function
+        async function shareQR() {
+            const shareData = {
+                title: 'NexPay UPI ID',
+                text: 'Pay me on NexPay! My UPI ID is: {{ user.upi_id }}',
+                url: window.location.origin + "/static/{{ qr_file }}"
+            };
+
+            try {
+                if (navigator.share) {
+                    await navigator.share(shareData);
+                } else {
+                    navigator.clipboard.writeText(shareData.text);
+                    alert("UPI ID copied to clipboard!");
+                }
+            } catch (err) {
+                console.log('Error sharing:', err);
+            }
+        }
+    </script>
+</body>
+
+</html>

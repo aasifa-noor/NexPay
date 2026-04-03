@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NexPay - Business QR</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background-color: #2978CF; 
+            margin: 0; 
+            color: white; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding-bottom: 50px; 
+        }
+        .container { width: 90%; max-width: 500px; margin-top: 30px; }
+        
+        /* White Card Style */
+        .card { 
+            background: white; 
+            padding: 25px; 
+            border-radius: 20px; 
+            color: #333; 
+            text-align: center; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2); 
+            margin-bottom: 20px; 
+            position: relative; 
+        }
+        
+        /* Updated Back Link inside Box */
+        .back-link {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: #000000;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 10px 0; 
+            border: 1px solid #ddd; 
+            border-radius: 10px; 
+            box-sizing: border-box;
+        }
+        .btn-gen { 
+            background: #0284c7; 
+            color: white; 
+            padding: 12px; 
+            border: none; 
+            border-radius: 10px; 
+            width: 100%; 
+            font-weight: bold; 
+            cursor: pointer; 
+        }
+        
+        .gallery-title { margin: 20px 0; font-size: 18px; text-align: center; }
+        
+        .qr-item { 
+            background: white; 
+            color: #333; 
+            padding: 15px; 
+            border-radius: 15px; 
+            margin-bottom: 15px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .qr-thumb { 
+            width: 60px; 
+            height: 60px; 
+            border-radius: 5px; 
+            cursor: zoom-in; 
+            transition: 0.3s; 
+        }
+        .qr-thumb:hover { opacity: 0.8; }
+
+        /* --- ZOOM MODAL STYLES --- */
+        .modal { 
+            display: none; 
+            position: fixed; 
+            z-index: 100; 
+            left: 0; 
+            top: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0,0,0,0.85); 
+            align-items: center; 
+            justify-content: center; 
+            flex-direction: column; 
+        }
+        .modal-content { 
+            width: 85%; 
+            max-width: 350px; 
+            background: white; 
+            padding: 25px; 
+            border-radius: 20px; 
+            text-align: center; 
+            color: #333;
+        }
+        .modal-content img { width: 100%; border-radius: 10px; margin-bottom: 10px; }
+        .close-modal { 
+            margin-top: 15px; 
+            background: #ff4d4d; 
+            color: white; 
+            border: none; 
+            padding: 10px 20px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="card">
+            <a href="/dashboard" class="back-link"> 
+                <img src="{{ url_for('static', filename='Back.svg') }}" width="12" height="12" alt="Back"> 
+                Back
+            </a>
+            
+            <h3 style="margin-top: 15px;">🏪 Product QR Generator</h3>
+            <form action="/generate_item_qr" method="POST">
+                <input type="text" name="item_name" placeholder="Item Name " required>
+                <input type="number" name="item_price" placeholder="Price (₹)" step="0.01" required>
+                <button type="submit" class="btn-gen">Create & Save QR</button>
+            </form>
+        </div>
+
+        <div class="gallery-title">Your Saved Product QRs</div>
+
+        {% for item in saved_items %}
+        <div class="qr-item">
+            <div style="text-align: left;">
+                <div style="font-weight: bold; font-size: 16px;">{{ item.item_name }}</div>
+                <div style="color: #0284c7; font-weight: bold;">₹{{ item.item_price }}</div>
+            </div>
+            <img src="{{ url_for('static', filename=item.qr_filename) }}" 
+                 class="qr-thumb" 
+                 onclick="openZoom('{{ url_for('static', filename=item.qr_filename) }}', '{{ item.item_name }}', '{{ item.item_price }}')">
+        </div>
+        {% endfor %}
+    </div>
+
+    <div id="zoomModal" class="modal" onclick="closeZoom()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h3 id="modalName" style="margin: 0 0 5px 0; color: #333;"></h3>
+            <h2 id="modalPrice" style="color: #0284c7; margin: 0 0 15px 0;"></h2>
+            
+            <img id="modalImg" src="" alt="Zoomed QR">
+            
+            <p style="font-size: 12px; color: #666;">Scan to pay with NexPay</p>
+            <button class="close-modal" onclick="closeZoom()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        function openZoom(imgSrc, name, price) {
+            document.getElementById('zoomModal').style.display = 'flex';
+            document.getElementById('modalImg').src = imgSrc;
+            document.getElementById('modalName').innerText = name;
+            document.getElementById('modalPrice').innerText = '₹' + price;
+        }
+
+        function closeZoom() {
+            document.getElementById('zoomModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
